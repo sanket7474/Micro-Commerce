@@ -8,10 +8,9 @@ public interface ProductService {
 
     List<ProductDTO> findAllProducts();
 
-
     ProductDTO getProductById(Long id);
 
     ProductDTO createProduct(ProductDTO product);
 
-    ProductDTO updateProduct(ProductDTO product, long id);
+    ProductDTO updateProduct(ProductDTO product, Long id);
 }

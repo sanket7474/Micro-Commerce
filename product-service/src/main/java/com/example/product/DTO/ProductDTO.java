@@ -1,28 +1,23 @@
 package com.example.product.DTO;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import lombok.Data;
+
+import java.math.BigDecimal;
 
 @Data
 public class ProductDTO {
 
+    private Long id;
+
     private String sku;
 
-    
     private String name;
 
-    
     private String description;
 
-    
     private String category;
 
-    
-    private Double price;
+    private BigDecimal price;
 
-    
-    private short is_active;
+    private Boolean is_active = Boolean.TRUE;
 }
