@@ -12,6 +12,6 @@ import lombok.Setter;
 @Setter
 public class StockOperationRequest {
 
-    private Integer orderId;
+    private Long orderId;
     private Integer quantity;
 }

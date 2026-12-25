@@ -22,9 +22,9 @@ public class InventoryServiceImpl implements InventoryService {
     private final InventoryLedgerRepository inventoryLedgerRepository;
 
     @Override
-    public InventoryResponse getStock(Integer productId) {
+    public InventoryResponse getStock(Long productId) {
         Inventory inventory = inventoryRepository.findByProductId(productId)
-                .orElseThrow(() -> new RuntimeException("" + productId));
+                .orElseThrow(() -> new RuntimeException("" + productId.toString()));
         return new InventoryResponse(
                 inventory.getProductId(),
                 inventory.getAvailableQty(),
@@ -34,7 +34,7 @@ public class InventoryServiceImpl implements InventoryService {
 
     @Override
     @Transactional
-    public void reserveStock(Integer productId, Integer orderId, Integer quantity) {
+    public void reserveStock(Long productId, Long orderId, Integer quantity) {
         int rowsUpdated = inventoryRepository.reserveStock(productId, quantity);
         if (rowsUpdated == 0) {
             // Either the product doesn't exist, or there wasn't enough
@@ -46,7 +46,7 @@ public class InventoryServiceImpl implements InventoryService {
 
     @Override
     @Transactional
-    public void releaseStock(Integer productId, Integer orderId, Integer quantity) {
+    public void releaseStock(Long productId, Long orderId, Integer quantity) {
         int rowsUpdated = inventoryRepository.releaseStock(productId, quantity);
         if (rowsUpdated == 0) {
             throw new RuntimeException("" + productId);
@@ -56,7 +56,7 @@ public class InventoryServiceImpl implements InventoryService {
 
     @Override
     @Transactional
-    public void commitStock(Integer productId, Integer orderId, Integer quantity) {
+    public void commitStock(Long productId, Long orderId, Integer quantity) {
         int rowsUpdated = inventoryRepository.commitStock(productId, quantity);
         if (rowsUpdated == 0) {
             throw new RuntimeException("" + productId);
@@ -65,11 +65,11 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
-    public List<InventoryLedger> getLedgerForProduct(Integer productId) {
+    public List<InventoryLedger> getLedgerForProduct(Long productId) {
         return inventoryLedgerRepository.findByProductIdOrderByCreatedAtDesc(productId);
     }
 
-    private void writeLedgerEntry(Integer productId, Integer orderId, ChangeType type, Integer qty) {
+    private void writeLedgerEntry(Long productId, Long orderId, ChangeType type, Integer qty) {
         InventoryLedger entry = new InventoryLedger();
         entry.setProductId(productId);
         entry.setOrderId(orderId);

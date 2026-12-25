@@ -20,13 +20,13 @@ public class InventoryController {
 
     // GET /api/v1/inventory/{productId} - public read, called by clients/other services
     @GetMapping("/{productId}")
-    public ResponseEntity<InventoryResponse> getStock(@PathVariable Integer productId) {
+    public ResponseEntity<InventoryResponse> getStock(@PathVariable Long productId) {
         return ResponseEntity.ok(inventoryService.getStock(productId));
     }
 
     // POST /api/v1/inventory/{productId}/reserve - called by order-service during checkout
     @PostMapping("/{productId}/reserve")
-    public ResponseEntity<Void> reserve(@PathVariable Integer productId,
+    public ResponseEntity<Void> reserve(@PathVariable Long productId,
                                         @RequestBody StockOperationRequest request) {
         inventoryService.reserveStock(productId, request.getOrderId(), request.getQuantity());
         return ResponseEntity.ok().build();
@@ -34,7 +34,7 @@ public class InventoryController {
 
     // POST /api/v1/inventory/{productId}/release - compensating action if payment fails
     @PostMapping("/{productId}/release")
-    public ResponseEntity<Void> release(@PathVariable Integer productId,
+    public ResponseEntity<Void> release(@PathVariable Long productId,
                                         @RequestBody StockOperationRequest request) {
         inventoryService.releaseStock(productId, request.getOrderId(), request.getQuantity());
         return ResponseEntity.ok().build();
@@ -42,7 +42,7 @@ public class InventoryController {
 
     // POST /api/v1/inventory/{productId}/commit - called once payment succeeds
     @PostMapping("/{productId}/commit")
-    public ResponseEntity<Void> commit(@PathVariable Integer productId,
+    public ResponseEntity<Void> commit(@PathVariable Long productId,
                                         @RequestBody StockOperationRequest request) {
         inventoryService.commitStock(productId, request.getOrderId(), request.getQuantity());
         return ResponseEntity.ok().build();
@@ -50,7 +50,7 @@ public class InventoryController {
 
     // GET /api/v1/inventory/{productId}/ledger - debugging/audit view, admin-only in practice
     @GetMapping("/{productId}/ledger")
-    public ResponseEntity<List<InventoryLedger>> getLedger(@PathVariable Integer productId) {
+    public ResponseEntity<List<InventoryLedger>> getLedger(@PathVariable Long productId) {
         return ResponseEntity.ok(inventoryService.getLedgerForProduct(productId));
     }
 

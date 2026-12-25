@@ -2,8 +2,6 @@ package com.example.product.controller;
 
 import com.example.product.DTO.ProductDTO;
 import com.example.product.services.ProductService;
-import jakarta.websocket.server.PathParam;
-import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -37,7 +35,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    private ResponseEntity<ProductDTO> updateProduct(@RequestBody ProductDTO product, @PathVariable long id) {
+    private ResponseEntity<ProductDTO> updateProduct(@RequestBody ProductDTO product, @PathVariable Long id) {
         ProductDTO value = productService.updateProduct(product, id);
         return ResponseEntity.status(HttpStatus.OK).body(value);
     }
