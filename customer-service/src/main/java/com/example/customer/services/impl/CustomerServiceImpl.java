@@ -14,8 +14,8 @@ import java.util.stream.Collectors;
 @Service
 public class CustomerServiceImpl implements CustomerService {
 
-    private CustomerRepository repository;
-    private ModelMapper modelMapper;
+    private final CustomerRepository repository;
+    private final ModelMapper modelMapper;
 
     public CustomerServiceImpl(CustomerRepository repository, ModelMapper modelMapper) {
         this.repository = repository;
