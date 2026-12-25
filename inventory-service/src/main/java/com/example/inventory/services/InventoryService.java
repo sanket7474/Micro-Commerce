@@ -7,13 +7,13 @@ import java.util.List;
 
 public interface InventoryService {
 
-    InventoryResponse getStock(Integer productId);
+    InventoryResponse getStock(Long productId);
 
-    void reserveStock(Integer productId, Integer orderId, Integer quantity);
+    void reserveStock(Long productId, Long orderId, Integer quantity);
 
-    void releaseStock(Integer productId, Integer orderId, Integer quantity);
+    void releaseStock(Long productId, Long orderId, Integer quantity);
 
-    void commitStock(Integer productId, Integer orderId, Integer quantity);
+    void commitStock(Long productId, Long orderId, Integer quantity);
 
-    List<InventoryLedger> getLedgerForProduct(Integer productId);
+    List<InventoryLedger> getLedgerForProduct(Long productId);
 }

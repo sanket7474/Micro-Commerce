@@ -10,8 +10,8 @@ import java.util.List;
 public interface InventoryLedgerRepository extends JpaRepository<InventoryLedger, Long> {
 
     // Debugging/audit endpoint: full reserve/release/commit history for a product
-    List<InventoryLedger> findByProductIdOrderByCreatedAtDesc(Integer productId);
+    List<InventoryLedger> findByProductIdOrderByCreatedAtDesc(Long productId);
 
     // Useful when tracing a single order's saga
-    List<InventoryLedger> findByOrderIdOrderByCreatedAtDesc(Integer orderId);
+    List<InventoryLedger> findByOrderIdOrderByCreatedAtDesc(Long orderId);
 }

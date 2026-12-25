@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 public class InventoryResponse {
 
-    private int productId;
+    private Long productId;
     private int availableQty;
     private int reservedQty;
 }

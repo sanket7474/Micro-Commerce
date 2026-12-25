@@ -10,9 +10,9 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface InventoryRepository extends JpaRepository<Inventory, Integer> {
+public interface InventoryRepository extends JpaRepository<Inventory, Long> {
 
-    Optional<Inventory> findByProductId(Integer productId);
+    Optional<Inventory> findByProductId(Long productId);
 
     /**
      * Atomically moves qty from available -> reserved, but ONLY if enough
@@ -32,7 +32,7 @@ public interface InventoryRepository extends JpaRepository<Inventory, Integer> {
            WHERE i.productId = :productId
              AND i.availableQty >= :qty
            """)
-    int reserveStock(@Param("productId") Integer productId, @Param("qty") Integer qty);
+    int reserveStock(@Param("productId") Long productId, @Param("qty") Integer qty);
 
     /**
      * Compensating action: moves qty back from reserved -> available.
@@ -47,7 +47,7 @@ public interface InventoryRepository extends JpaRepository<Inventory, Integer> {
            WHERE i.productId = :productId
              AND i.reservedQty >= :qty
            """)
-    int releaseStock(@Param("productId") Integer productId, @Param("qty") Integer qty);
+    int releaseStock(@Param("productId") Long productId, @Param("qty") Integer qty);
 
     /**
      * Called once payment succeeds - the reserved stock is now
@@ -60,5 +60,5 @@ public interface InventoryRepository extends JpaRepository<Inventory, Integer> {
            WHERE i.productId = :productId
              AND i.reservedQty >= :qty
            """)
-    int commitStock(@Param("productId") Integer productId, @Param("qty") Integer qty);
+    int commitStock(@Param("productId") Long productId, @Param("qty") Integer qty);
 }
